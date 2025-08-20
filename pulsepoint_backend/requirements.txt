@@ -1,0 +1,15 @@
+Django>=3.2,<4.0
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+Pillow
+python-dotenv
+pymongo==3.12.3
+djongo
+pytz
+# If you use MongoEngine instead of Djongo, uncomment the next line and comment out djongo above
+mongoengine
+# Uncomment if you use token authentication instead of JWT
+# djangorestframework-jwt
+# Uncomment if you use Django's built-in authentication 
+# django.contrib.auth

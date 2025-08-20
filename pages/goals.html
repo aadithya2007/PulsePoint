@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../Screenshot_2025-03-21_140918-removebg-preview.png">
+    <title>Goals - PulsePoint</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>PulsePoint</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="workouts.html">Workouts</a></li>
+                <li><a href="goals.html" class="active">Goals</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <!-- Auth links will be dynamically added here -->
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h2>My Fitness Goals</h2>
+            <button id="add-goal-btn" class="btn btn-primary">Create New Goal</button>
+        </section>
+        
+        <!-- Goal Modal -->
+        <div id="goal-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Create New Goal</h3>
+                    <span id="close-modal" class="close-modal">&times;</span>
+                </div>
+                <form id="goal-form">
+                    <div class="form-group">
+                        <label for="title">Goal Title</label>
+                        <input type="text" id="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="target-value">Target Value</label>
+                        <input type="number" id="target-value" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="current-value">Current Value</label>
+                        <input type="number" id="current-value" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="unit">Unit</label>
+                        <select id="unit" required>
+                            <option value="kg">Kilograms (kg)</option>
+                            <option value="lbs">Pounds (lbs)</option>
+                            <option value="km">Kilometers (km)</option>
+                            <option value="miles">Miles</option>
+                            <option value="reps">Repetitions</option>
+                            <option value="days">Days</option>
+                            <option value="sessions">Sessions</option>
+                            <option value="minutes">Minutes</option>
+                            <option value="hours">Hours</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Weight Loss">Weight Loss</option>
+                            <option value="Muscle Gain">Muscle Gain</option>
+                            <option value="Endurance">Endurance</option>
+                            <option value="Strength">Strength</option>
+                            <option value="Flexibility">Flexibility</option>
+                            <option value="Consistency">Consistency</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="deadline">Deadline</label>
+                        <input type="date" id="deadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="not_started">Not Started</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Goal</button>
+                        <button type="button" id="cancel-goal" class="btn btn-secondary">Cancel</button>
+                    </div>
+                    <input type="hidden" id="goal-id">
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Toast -->
+        <div id="success-toast" class="toast hidden">
+            <div class="toast-content">
+                <span class="toast-icon">✓</span>
+                <span class="toast-message">Goal added successfully!</span>
+            </div>
+        </div>
+
+        <section class="goals-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="all-goals">All Goals</button>
+                <button class="tab-btn" data-tab="active-goals">Active Goals</button>
+                <button class="tab-btn" data-tab="completed-goals">Completed Goals</button>
+            </div>
+            
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="filter-type">Filter by Category:</label>
+                    <select id="filter-type">
+                        <option value="all">All Categories</option>
+                        <option value="Weight Loss">Weight Loss</option>
+                        <option value="Muscle Gain">Muscle Gain</option>
+                        <option value="Endurance">Endurance</option>
+                        <option value="Strength">Strength</option>
+                        <option value="Flexibility">Flexibility</option>
+                        <option value="Consistency">Consistency</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-status">Filter by Status:</label>
+                    <select id="filter-status">
+                        <option value="all">All Statuses</option>
+                        <option value="not_started">Not Started</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="all-goals" class="tab-content">
+                <div id="goals-list" class="goals-list">
+                    <!-- Goals will be loaded here dynamically -->
+                </div>
+            </div>
+            
+            <div id="active-goals" class="tab-content hidden">
+                <div class="goals-list">
+                    <!-- Active goals will be loaded here dynamically -->
+                </div>
+            </div>
+            
+            <div id="completed-goals" class="tab-content hidden">
+                <div class="goals-list">
+                    <!-- Completed goals will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 PulsePoint. All rights reserved.</p>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/goals.js"></script>
+</body>
+</html>

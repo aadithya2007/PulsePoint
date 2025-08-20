@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../Screenshot_2025-03-21_140918-removebg-preview.png">
+    <title>Progress - PulsePoint</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>PulsePoint</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="workouts.html">Workouts</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li><a href="progress.html" class="active">Progress</a></li>
+                <li id="logout-link"><a href="#" class="btn btn-logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h2>Your Progress</h2>
+        </section>
+
+        <section class="progress-overview">
+            <div class="progress-card">
+                <h3>Goals Summary</h3>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span>Active Goals</span>
+                        <span id="active-goals-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span>Completed Goals</span>
+                        <span id="completed-goals-count">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-card">
+                <h3>Workout Summary</h3>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span>Total Workouts</span>
+                        <span id="total-workouts">0</span>
+                    </div>
+                    <div class="stat">
+                        <span>This Week</span>
+                        <span id="workouts-this-week">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="goal-progress">
+            <h3>Goal Progress</h3>
+            <div id="goal-progress-list" class="progress-list">
+                <!-- Goal progress will be loaded here -->
+                <div class="loading">Loading progress data...</div>
+            </div>
+        </section>
+
+        <section class="workout-history">
+            <h3>Recent Workouts</h3>
+            <div id="recent-workouts" class="workouts-list">
+                <!-- Recent workouts will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 PulsePoint. All rights reserved.</p>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress.js"></script>
+</body>
+</html>

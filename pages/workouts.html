@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../Screenshot_2025-03-21_140918-removebg-preview.png">
+    <title>Workouts - PulsePoint</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>PulsePoint</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="workouts.html" class="active">Workouts</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <!-- Auth links will be dynamically added here -->
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h2>My Workouts</h2>
+            <button id="add-workout-btn" class="btn btn-primary">Log New Workout</button>
+        </section>
+            
+        <!-- Workout Modal -->
+        <div id="workout-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Log New Workout</h3>
+                    <span id="close-modal" class="close-modal">&times;</span>
+                </div>
+                <form id="workout-form">
+                    <div class="form-group">
+                        <label for="name">Workout Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Workout Type</label>
+                        <select id="type" required>
+                            <option value="Upper Body">Upper Body</option>
+                            <option value="Lower Body">Lower Body</option>
+                            <option value="Core">Core</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="Full Body">Full Body</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="day">Day</label>
+                        <select id="day" required>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" min="0" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sets">Sets</label>
+                        <input type="number" id="sets" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reps">Reps</label>
+                        <input type="number" id="reps" min="1" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Workout</button>
+                        <button type="button" id="cancel-workout" class="btn btn-secondary">Cancel</button>
+                    </div>
+                    <input type="hidden" id="workout-id">
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Toast -->
+        <div id="success-toast" class="toast hidden">
+            <div class="toast-content">
+                <span class="toast-icon">✓</span>
+                <span class="toast-message">Workout added successfully!</span>
+            </div>
+        </div>
+
+        <section class="workouts-container">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="filter-type">Filter by Type:</label>
+                    <select id="filter-type">
+                        <option value="all">All Types</option>
+                        <option value="Upper Body">Upper Body</option>
+                        <option value="Lower Body">Lower Body</option>
+                        <option value="Core">Core</option>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Full Body">Full Body</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-day">Filter by Day:</label>
+                    <select id="filter-day">
+                        <option value="all">All Days</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="workouts-list" class="workouts-list">
+                <!-- Workouts will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 PulsePoint. All rights reserved.</p>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/workouts.js"></script>
+</body>
+</html>
